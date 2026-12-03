@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Test / tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Solver artefacts and local outputs
+*.lp
+*.mps
+*.sol
+outputs/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

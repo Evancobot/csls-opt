@@ -1,0 +1,8 @@
+# Runtime dependencies (versions locked on first reproducible release).
+# Solver backends are solver-agnostic; HiGHS ships an open-source MILP engine.
+pydantic>=2.5
+highspy>=1.7
+pandas>=2.1
+
+# Development / testing
+pytest>=8.0
