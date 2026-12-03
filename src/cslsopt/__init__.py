@@ -1,13 +1,44 @@
 """CSLS-Opt: open-source toolkit for integrated cutting-stock and lot-sizing.
 
-Package layout (planned):
-    model.py     - solver-agnostic MILP model construction
-    solve.py     - backend adapter (HiGHS / CBC / Gurobi)
-    diagnose.py  - optimality gap, infeasibility (IIS), shadow prices
-    cli.py       - command line entry point
+Package layout:
+    instance.py  - declarative, validated instance data model
+    model.py     - pattern enumeration + solver-agnostic MILP construction
+    brute.py     - independent brute-force reference solver for tiny instances
+    solve.py     - HiGHS backend adapter and result decoding
+    diagnose.py  - optimality gap, infeasibility (IIS), shadow prices (planned)
+    cli.py       - command line entry point (planned)
 
 This package intentionally contains no domain-specific (e.g. shipyard) field
 names; industry data enters only through replaceable adapters.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
+
+from .instance import Instance, StockType, ItemDemand, CuttingParams, Costs
+from .model import (
+    Pattern,
+    ParentClass,
+    ModelData,
+    build_model,
+    build_parent_classes,
+    enumerate_patterns,
+)
+from .solve import SolveResult, solve
+from .brute import brute_force_optimal_cost
+
+__all__ = [
+    "Instance",
+    "StockType",
+    "ItemDemand",
+    "CuttingParams",
+    "Costs",
+    "Pattern",
+    "ParentClass",
+    "ModelData",
+    "build_model",
+    "build_parent_classes",
+    "enumerate_patterns",
+    "SolveResult",
+    "solve",
+    "brute_force_optimal_cost",
+]

@@ -1,8 +1,10 @@
 # CSLS-Opt
 
-> **Status: scaffolding.** The repository layout, license and instance contract
-> are in place; the MILP model builder, solver adapter and benchmark suite are
-> under active development and not yet released. See the roadmap below.
+> **Status: core MILP implemented (v0.2.0).** Pattern enumeration, the
+> solver-agnostic integrated cutting-stock / lot-sizing model and a HiGHS
+> backend are in place, validated on tiny instances against an independent
+> brute-force oracle. JSON I/O, the benchmark suite and diagnostics are under
+> active development. See the roadmap below.
 
 ## 1. What is this?
 
@@ -22,39 +24,59 @@ in one reproducible model.
 ## 3. Install
 
 ```bash
-pip install -r requirements.txt
-pip install -e .
+python -m venv .venv
+# Windows: .venv\Scripts\activate   |   POSIX: source .venv/bin/activate
+pip install -e ".[dev]"
 ```
 
 ## 4. Run
 
-```bash
-csls-opt solve --instance data/instances/example_minimal.json
+The Python API is the current entry point (a CLI ships with the next milestone):
+
+```python
+from cslsopt import Instance, StockType, ItemDemand, CuttingParams, Costs, build_model, solve
+
+instance = Instance(
+    name="demo",
+    periods=2,
+    stock=[StockType(id="S1", length=100.0, cost=100.0, supply_cap=10)],
+    items=[ItemDemand(id="I1", length=40.0, demand=[1, 1])],
+    cutting=CuttingParams(kerf=2.0, pattern_limit=500, min_remnant_length=15.0),
+    costs=Costs(holding_stock=1.0, holding_remnant=0.5,
+                holding_item=1.0, setup=20.0, shortage=10000.0),
+)
+result = solve(build_model(instance))
+print(result.status, result.objective, result.gap)
 ```
 
-(A working solver entry point will be provided with the first release.)
+Run the tests, including the brute-force oracle agreement:
+
+```bash
+pytest -q
+```
 
 ## 5. Input format
 
-A declarative JSON instance describes periods, item demand, stock sizes, cutting
-parameters and costs. See `schema/instance.schema.json` and
-`schema/example_minimal.json` (to be added).
+In-memory instances are validated Pydantic objects (`cslsopt.instance`). A
+declarative JSON contract, reader/writer and parametric generator are planned
+under `schema/` and `io/`. The minimum reusable remnant length is an
+instance-level parameter, not a hard-coded constant.
 
 ## 6. Output
 
-A result table with objective value, material utilisation, solve time and
-optimality gap, plus a diagnostic report (gap, infeasibility cause, constraint
-shadow prices). See `data/baseline.csv` (to be generated).
+A `SolveResult` carries status, objective value, optimality gap, solve time and
+the full variable map for decoding. A benchmark table (`data/baseline.csv`) and
+diagnostic report (gap, infeasibility cause, shadow prices) are planned.
 
 ## 7. How to cite
 
 A `CITATION.cff` and a Zenodo archive DOI will be provided at the first tagged
-release (v0.1.0).
+public release.
 
 ## 8. License and contact
 
 Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
-Maintainer: Evan Hsu.
+Maintainer: Evan Owens.
 
 ## Planned architecture
 
@@ -63,7 +85,7 @@ schema/     declarative instance contract (JSON Schema)
 io/         reader / writer with field-level validation
 generator/  parametric, seed-controlled instance generator
 adapters/   domain data -> standard instance (replaceable plugins)
-src/cslsopt/  model / solve / diagnose / cli
+src/cslsopt/  instance / model / brute / solve / diagnose / cli
 tests/      pytest, including brute-force oracle on tiny instances
 data/       benchmark instances and baseline results
 paper/      companion SoftwareX manuscript
@@ -71,9 +93,11 @@ paper/      companion SoftwareX manuscript
 
 ## Roadmap
 
-- [ ] MILP model builder (cutting-stock + lot-sizing coupling, remnant reuse)
-- [ ] Solver-agnostic interface (HiGHS / CBC / Gurobi)
-- [ ] Instance schema, reader/writer and parametric generator
+- [x] MILP model builder (cutting-stock + lot-sizing coupling, remnant reuse)
+- [x] HiGHS backend behind a solver-agnostic interface
+- [x] Independent brute-force oracle and conservation / determinism tests
+- [ ] Additional backends (CBC / Gurobi) behind the same interface
+- [ ] Instance JSON schema, reader/writer and parametric generator
 - [ ] Tiny / standard / stress benchmark suite with baseline table
 - [ ] Diagnostics: gap, IIS, shadow prices
 - [ ] Clean-environment reproducibility and tagged release with Zenodo DOI
