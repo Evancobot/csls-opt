@@ -104,7 +104,20 @@ solver only backlogs when no feasible on-time solution exists.
 - Every utilisation and solve-time number reported in the paper is measured
   locally; no estimated or hand-computed result values.
 
-## 9. Limitations (also reported in the manuscript)
+## 9. Data pipeline and adapter boundary
+
+- `cslsopt.io_json` reads/writes the schema-validated instance contract; the
+  writer emits canonical, key-sorted bytes so an instance serialises
+  identically across platforms.
+- `cslsopt.generator` builds deterministic instances from compact parameters
+  using an isolated RNG stream (fixed seed -> identical instance).
+- Domain data never enters the package directly. `adapters/shipyard_csv.py` is
+  a reference, replaceable adapter that maps a source industry's CSV export
+  (one stock table, one per-period demand table) onto `Instance`. Because the
+  instance format is domain-independent, a new application requires only a new
+  adapter, not a new model.
+
+## 10. Limitations (also reported in the manuscript)
 
 1. Patterns are enumerated a priori; no column generation. Very large instances
    require a commercial solver or decomposition.
@@ -112,7 +125,7 @@ solver only backlogs when no feasible on-time solution exists.
 3. Remnant reuse supports one-dimensional / rectangular simplification only,
    not irregular 2-D nesting.
 
-### 9.1 Measured tractability (local, HiGHS 1.16)
+### 10.1 Measured tractability (local, HiGHS 1.16)
 
 Exhaustive pattern enumeration is sensitive to the number of distinct lengths.
 The generator therefore quantises item lengths onto a coarse grid

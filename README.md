@@ -1,10 +1,11 @@
 # CSLS-Opt
 
-> **Status: core MILP implemented (v0.2.0).** Pattern enumeration, the
-> solver-agnostic integrated cutting-stock / lot-sizing model and a HiGHS
-> backend are in place, validated on tiny instances against an independent
-> brute-force oracle. JSON I/O, the benchmark suite and diagnostics are under
-> active development. See the roadmap below.
+> **Status: core MILP + data pipeline implemented (v0.4.0).** Pattern
+> enumeration, the solver-agnostic integrated cutting-stock / lot-sizing model
+> and a HiGHS backend are validated on tiny instances against an independent
+> brute-force oracle. A JSON instance contract, seed-controlled generator and a
+> reference CSV adapter are in place. The benchmark suite and diagnostics are
+> under active development. See the roadmap below.
 
 ## 1. What is this?
 
@@ -57,10 +58,17 @@ pytest -q
 
 ## 5. Input format
 
-In-memory instances are validated Pydantic objects (`cslsopt.instance`). A
-declarative JSON contract, reader/writer and parametric generator are planned
-under `schema/` and `io/`. The minimum reusable remnant length is an
-instance-level parameter, not a hard-coded constant.
+In-memory instances are validated Pydantic objects (`cslsopt.instance`). The
+declarative JSON contract lives in `schema/instance.schema.json`, with a
+minimal worked example at `schema/example_minimal.json`; `cslsopt.io_json`
+reads/writes validated instances and reports the offending field path on bad
+input. The minimum reusable remnant length is an instance-level parameter, not
+a hard-coded constant.
+
+Domain data enters through replaceable adapters. A reference adapter for
+shipyard steel-plate CSV exports is included under `adapters/`; it reads a
+stock CSV and a per-period demand CSV and builds a standard `Instance`, so a
+new application needs only a new adapter, not a new model.
 
 ## 6. Output
 
@@ -81,11 +89,9 @@ Maintainer: Evan Owens.
 ## Planned architecture
 
 ```
-schema/     declarative instance contract (JSON Schema)
-io/         reader / writer with field-level validation
-generator/  parametric, seed-controlled instance generator
-adapters/   domain data -> standard instance (replaceable plugins)
-src/cslsopt/  instance / model / brute / solve / diagnose / cli
+schema/     declarative instance contract (JSON Schema) + minimal example
+src/cslsopt/  instance / model / brute / solve / io_json / generator
+adapters/   domain CSV -> standard instance (replaceable reference plugins)
 tests/      pytest, including brute-force oracle on tiny instances
 data/       benchmark instances and baseline results
 paper/      companion SoftwareX manuscript
@@ -97,6 +103,7 @@ paper/      companion SoftwareX manuscript
 - [x] HiGHS backend behind a solver-agnostic interface
 - [x] Independent brute-force oracle and conservation / determinism tests
 - [x] JSON instance contract, validated reader/writer and seed-controlled generator
+- [x] Reference domain CSV adapter (shipyard steel-plate example)
 - [ ] Additional backends (CBC / Gurobi) behind the same interface
 - [ ] Tiny / standard / stress benchmark suite with baseline table
 - [ ] Diagnostics: gap, IIS, shadow prices
