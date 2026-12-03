@@ -87,3 +87,18 @@ def test_model_contains_core_constraint_families():
 def test_pattern_limit_raises():
     with pytest.raises(PatternLimitError):
         enumerate_patterns(1000.0, [3.0, 5.0], kerf=0.0, pattern_limit=5, start_id=0)
+
+
+def test_enumeration_terminates_when_item_cannot_fit_parent():
+    # Regression: a probing while-loop hung forever when no copy fit a parent.
+    # A short parent must yield only patterns using the smaller item.
+    patterns = enumerate_patterns(
+        parent_length=25.0,
+        item_lengths=[20.0, 40.0],
+        kerf=1.0,
+        pattern_limit=1000,
+        start_id=0,
+    )
+    assert patterns
+    assert all(p.counts[1] == 0 for p in patterns)
+    assert all(p.remnant_length >= -1e-9 for p in patterns)

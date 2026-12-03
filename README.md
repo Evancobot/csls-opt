@@ -96,8 +96,8 @@ paper/      companion SoftwareX manuscript
 - [x] MILP model builder (cutting-stock + lot-sizing coupling, remnant reuse)
 - [x] HiGHS backend behind a solver-agnostic interface
 - [x] Independent brute-force oracle and conservation / determinism tests
+- [x] JSON instance contract, validated reader/writer and seed-controlled generator
 - [ ] Additional backends (CBC / Gurobi) behind the same interface
-- [ ] Instance JSON schema, reader/writer and parametric generator
 - [ ] Tiny / standard / stress benchmark suite with baseline table
 - [ ] Diagnostics: gap, IIS, shadow prices
 - [ ] Clean-environment reproducibility and tagged release with Zenodo DOI

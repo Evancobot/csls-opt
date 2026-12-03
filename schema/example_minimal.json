@@ -1,0 +1,24 @@
+{
+  "name": "example_minimal",
+  "periods": 2,
+  "allow_remnant_reuse": true,
+  "stock": [
+    { "id": "S1", "length": 100.0, "cost": 100.0, "supply_cap": 10 }
+  ],
+  "items": [
+    { "id": "I1", "length": 40.0, "demand": [1, 1] },
+    { "id": "I2", "length": 55.0, "demand": [1, 0] }
+  ],
+  "cutting": {
+    "kerf": 2.0,
+    "pattern_limit": 500,
+    "min_remnant_length": 15.0
+  },
+  "costs": {
+    "holding_stock": 1.0,
+    "holding_remnant": 0.5,
+    "holding_item": 1.0,
+    "setup": 20.0,
+    "shortage": 10000.0
+  }
+}

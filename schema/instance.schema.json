@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/Evancobot/csls-opt/schema/instance.schema.json",
+  "title": "CSLS instance",
+  "description": "Declarative integrated cutting-stock / lot-sizing instance consumed by cslsopt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "periods", "stock", "items", "cutting", "costs"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable instance name."
+    },
+    "periods": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Number of planning periods T."
+    },
+    "allow_remnant_reuse": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, leftovers are always scrap and no remnant classes are built."
+    },
+    "stock": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "length", "cost", "supply_cap"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "length": { "type": "number", "exclusiveMinimum": 0 },
+          "cost": { "type": "number", "exclusiveMinimum": 0 },
+          "supply_cap": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Per-period purchase cap A_s."
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "length", "demand"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "length": { "type": "number", "exclusiveMinimum": 0 },
+          "demand": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer", "minimum": 0 },
+            "description": "Demand per period; length must equal periods."
+          }
+        }
+      }
+    },
+    "cutting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_remnant_length"],
+      "properties": {
+        "kerf": { "type": "number", "minimum": 0, "default": 0.0 },
+        "pattern_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 5000,
+          "description": "Safety cap on exhaustively enumerated patterns."
+        },
+        "min_remnant_length": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Instance parameter; leftovers at least this long are reusable."
+        }
+      }
+    },
+    "costs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["holding_stock", "holding_remnant", "holding_item", "setup", "shortage"],
+      "properties": {
+        "holding_stock": { "type": "number", "minimum": 0 },
+        "holding_remnant": { "type": "number", "minimum": 0 },
+        "holding_item": { "type": "number", "minimum": 0 },
+        "setup": { "type": "number", "minimum": 0 },
+        "shortage": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "High backlog penalty expressing kit-completion semantics."
+        }
+      }
+    }
+  }
+}

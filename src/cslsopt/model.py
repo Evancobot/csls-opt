@@ -112,15 +112,27 @@ def enumerate_patterns(
             remnant = parent_length - used
             patterns.append((tuple(counts), remnant))
             return
-        # Maximum copies of item index that still fit.
-        max_copies = 0
-        while True:
-            counts[index] = max_copies + 1
-            if _used_length(tuple(counts), item_lengths, kerf) <= parent_length + _EPS:
-                max_copies += 1
-            else:
-                break
-        counts[index] = 0
+        # Analytical upper bound for copies of this item, accounting for the
+        # kerf added per extra piece. Closed-form (no probing loop) so the
+        # enumeration always terminates even when one copy cannot fit.
+        prior_pieces = sum(counts[:index])
+        prior_material = sum(
+            counts[j] * item_lengths[j] for j in range(index)
+        )
+        # Used length with c copies of this item:
+        #   prior_material + c * L + kerf * (prior_pieces + c - 1)
+        # (the kerf term only applies once the first piece exists).
+        if prior_pieces == 0:
+            # First piece: c * L + kerf * (c - 1) <= parent_length
+            numerator = parent_length + kerf
+            denominator = item_lengths[index] + kerf
+        else:
+            base = prior_material + kerf * (prior_pieces - 1)
+            numerator = parent_length - base
+            denominator = item_lengths[index] + kerf
+        max_copies = max(0, int(numerator // denominator)) if denominator > 0 else 0
+        max_copies = min(max_copies, pattern_limit)
+
         for copies in range(max_copies + 1):
             counts[index] = copies
             dfs(index + 1)

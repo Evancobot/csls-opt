@@ -4,6 +4,7 @@ from cslsopt.instance import Instance, StockType, ItemDemand, CuttingParams, Cos
 from cslsopt.model import build_model
 from cslsopt.solve import solve
 from cslsopt.brute import brute_force_optimal_cost
+from cslsopt.generator import generate_instance
 
 
 def _tiny_instance():
@@ -83,3 +84,12 @@ def test_solve_is_deterministic():
     assert first.status == second.status
     assert first.objective == second.objective
     assert first.values == second.values
+
+
+def test_time_limit_is_respected_and_reports_terminal_status():
+    inst = generate_instance(periods=4, items=6, sizes=2, seed=42)
+    result = solve(build_model(inst), time_limit_s=1.0)
+    assert result.solve_time_s < 10.0  # hard guard: the limit must actually bind
+    assert result.status in {"optimal", "feasible", "time_limit"}
+    if result.status in {"optimal", "feasible"}:
+        assert result.objective is not None

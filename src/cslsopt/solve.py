@@ -19,7 +19,7 @@ from .model import ModelData
 
 @dataclass
 class SolveResult:
-    status: str  # "optimal" | "feasible" | "infeasible" | "unbounded" | "unknown"
+    status: str  # "optimal" | "feasible" | "time_limit" | "infeasible" | "unbounded" | "unknown"
     objective: float | None
     gap: float | None
     solve_time_s: float
@@ -98,6 +98,8 @@ def solve(model: ModelData, time_limit_s: float | None = None) -> SolveResult:
         status = "infeasible"
     elif model_status == highspy.HighsModelStatus.kUnbounded:
         status = "unbounded"
+    elif model_status == highspy.HighsModelStatus.kTimeLimit:
+        status = "time_limit"
     else:
         status = "unknown"
 
@@ -113,8 +115,17 @@ def solve(model: ModelData, time_limit_s: float | None = None) -> SolveResult:
             solve_time_s=elapsed,
             message=f"HiGHS model status: {model_status}",
         )
-    if status == "unknown" and has_incumbent:
+    if status in {"unknown", "time_limit"} and has_incumbent:
+        # A feasible incumbent exists but optimality was not proven in time.
         status = "feasible"
+    elif status == "time_limit":
+        return SolveResult(
+            status="time_limit",
+            objective=None,
+            gap=None,
+            solve_time_s=elapsed,
+            message=f"HiGHS model status: {model_status} (no incumbent returned)",
+        )
 
     values = {name: float(value) for name, value in zip(model.variables.keys(), col_values)}
     objective = _coalesce(info_value("objective_function_value"))

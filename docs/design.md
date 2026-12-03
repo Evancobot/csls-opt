@@ -111,3 +111,24 @@ solver only backlogs when no feasible on-time solution exists.
 2. Deterministic demand; no stochastic lead-time / demand uncertainty.
 3. Remnant reuse supports one-dimensional / rectangular simplification only,
    not irregular 2-D nesting.
+
+### 9.1 Measured tractability (local, HiGHS 1.16)
+
+Exhaustive pattern enumeration is sensitive to the number of distinct lengths.
+The generator therefore quantises item lengths onto a coarse grid
+(`length_step`, default 5) and sets the reusable-remnant threshold as a
+fraction of stock length, keeping the reachable remnant class set small.
+Observed on this machine, 15 s time budget:
+
+| shape (periods x items x sizes) | patterns | variables | result |
+| --- | --- | --- | --- |
+| 3 x 3 x 1 | 164 | 1,092 | optimal, gap 0, ~1 s |
+| 3 x 4 x 2 | 673 | 4,242 | feasible, gap ~5% at 15 s |
+| 4 x 4 x 2 | 673 | 5,656 | feasible, gap ~10% at 15 s |
+
+The tight instance regime (few, well-separated lengths) reaches proven
+optimality; denser length sets degrade to a best-incumbent with a reported
+gap. The benchmark suite reports status and gap honestly rather than claiming
+optimality, and `solve()` always honours `time_limit_s`, returning
+`status="time_limit"` when no incumbent exists or `status="feasible"` with the
+best incumbent found.

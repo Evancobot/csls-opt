@@ -12,7 +12,7 @@ This package intentionally contains no domain-specific (e.g. shipyard) field
 names; industry data enters only through replaceable adapters.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.4.0"
 
 from .instance import Instance, StockType, ItemDemand, CuttingParams, Costs
 from .model import (
@@ -25,6 +25,14 @@ from .model import (
 )
 from .solve import SolveResult, solve
 from .brute import brute_force_optimal_cost
+from .io_json import (
+    InstanceLoadError,
+    load_instance,
+    loads_instance,
+    dump_instance,
+    dumps_instance,
+)
+from .generator import GeneratorError, generate_instance
 
 __all__ = [
     "Instance",
@@ -41,4 +49,11 @@ __all__ = [
     "SolveResult",
     "solve",
     "brute_force_optimal_cost",
+    "InstanceLoadError",
+    "load_instance",
+    "loads_instance",
+    "dump_instance",
+    "dumps_instance",
+    "GeneratorError",
+    "generate_instance",
 ]
