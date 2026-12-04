@@ -1,0 +1,46 @@
+# CITATION.cff — citation metadata for CSLS-Opt (CFF 1.2.0)
+# Only verified facts are filled in. Fields that depend on the public
+# release (repository URL, Zenodo DOI, release date) are intentionally
+# left as TODO comments and must be completed at the B5 release milestone;
+# do not invent them earlier.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CSLS-Opt: an open-source modelling toolkit for integrated cutting-stock and lot-sizing problems"
+authors:
+  - family-names: "Owens"
+    given-names: "Evan"
+# SoftwareX uses a single corresponding author. Add affiliation / ORCID
+# here once the manuscript metadata is finalised:
+#   affiliation: "TODO: institution (B5)"
+#   orcid: "https://orcid.org/0000-0000-0000-0000"
+# Public contact mailbox registered under the pen name.
+contact:
+  - family-names: "Owens"
+    given-names: "Evan"
+    email: "evan.owens.lab@proton.me"
+# TODO(B5): date-released must match the git tag date, e.g. 2026-12-XX
+# date-released: 2026-12-XX
+version: "0.4.0"
+license: Apache-2.0
+# TODO(B5): fill after the public GitHub repository is created.
+# repository-code: "https://github.com/Evancobot/csls-opt"
+# TODO(B5): fill after the Zenodo archive of the v0.4.0 tag is minted.
+# doi: "10.5281/zenodo.XXXXXXX"
+# url: "https://doi.org/10.5281/zenodo.XXXXXXX"
+keywords:
+  - cutting stock
+  - lot sizing
+  - integer programming
+  - mixed-integer programming
+  - operations research
+  - optimization
+  - HiGHS
+  - Python
+abstract: >-
+  CSLS-Opt is an open-source Python toolkit that couples one-dimensional
+  cutting-stock pattern enumeration with capacitated multi-item lot sizing in
+  a single mixed-integer program, solved through the HiGHS backend. It
+  provides a validated JSON instance contract, a seed-controlled generator,
+  a brute-force reference oracle, and a three-strategy benchmark suite that
+  reports solver status and optimality gaps honestly.
+type: software

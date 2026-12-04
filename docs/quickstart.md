@@ -8,8 +8,8 @@ cutting-stock / lot-sizing (CSLS) instance. For the full field reference see
 
 ## 1. Install
 
-Python 3.10 or newer is required. The HiGHS solver is pulled in
-automatically through the `highspy` dependency.
+Python 3.11 or newer is required (matching `requires-python`). The HiGHS
+solver is pulled in automatically through the `highspy` dependency.
 
 ```bash
 python -m venv .venv
