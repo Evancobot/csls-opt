@@ -205,12 +205,14 @@ CSLS-Opt couples cutting-stock and lot-sizing decisions in a transparent, solver
 %% into the submission portal. It is kept as a comment because it is portal
 %% metadata, not part of the seven-section manuscript. Every value is a
 %% verified fact. Both the public repository (C2) and the archived
-%% reproducible capsule (C3) are live; the Zenodo DOI was minted from the
-%% v0.4.0 GitHub release and verified against the Zenodo record API.
+%% reproducible capsule (C3) are live. The v0.4.0 release was archived as DOI
+%% 10.5281/zenodo.24817284; the v0.4.1 release (pre-submission correctness
+%% fixes) is archived as a new Zenodo version whose version DOI is back-filled
+%% into C3 and CITATION.cff once published (concept DOI 10.5281/zenodo.24817283).
 %%
-%%   C1 Current code version              : v0.4.0
-%%   C2 Permanent link to code/repository : https://github.com/Evancobot/csls-opt/tree/v0.4.0
-%%   C3 Permanent link to Reproducible Capsule : https://doi.org/10.5281/zenodo.24817284
+%%   C1 Current code version              : v0.4.1
+%%   C2 Permanent link to code/repository : https://github.com/Evancobot/csls-opt/tree/v0.4.1
+%%   C3 Permanent link to Reproducible Capsule : https://doi.org/10.5281/zenodo.24817284  (v0.4.0; replaced by v0.4.1 version DOI after archive)
 %%   C4 Legal Code License                : Apache License 2.0 (SPDX: Apache-2.0)
 %%   C5 Code versioning system            : Git
 %%   C6 Languages, tools, services        : Python (>=3.11); HiGHS via highspy; Pydantic;
@@ -218,13 +220,14 @@ CSLS-Opt couples cutting-stock and lot-sizing decisions in a transparent, solver
 %%   C7 Compilation requirements, OS & dependencies : Pure Python, no compilation; runs on
 %%                                          Linux/macOS/Windows; Python >=3.11; runtime deps
 %%                                          pydantic>=2.5, highspy>=1.7, pandas>=2.1; dev: pytest>=8.0
-%%   C8 Link to developer documentation   : https://github.com/Evancobot/csls-opt/tree/v0.4.0/docs
+%%   C8 Link to developer documentation   : https://github.com/Evancobot/csls-opt/tree/v0.4.1/docs
 %%                                          (quickstart, instance-format, API) plus README.md
 %%   C9 Support email                     : evan.owens.lab@proton.me
 %%
-%% C3 closed 2026-12-04: the v0.4.0 tag was pushed, a GitHub release was
-%% published, and Zenodo archived it as DOI 10.5281/zenodo.24817284. The same
-%% DOI and date-released are mirrored in CITATION.cff.
+%% C3 history: v0.4.0 was archived 2026-12-04 as DOI 10.5281/zenodo.24817284.
+%% v0.4.1 (this release) corrects the non-nested strategy cost claim, removes
+%% the unused SciPy citation, and sets A4; it is archived as the next Zenodo
+%% version under concept DOI 10.5281/zenodo.24817283 with ORCID linked.
 %% =====================================================================
 
 \bibliographystyle{elsarticle-num}

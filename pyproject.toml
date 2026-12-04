@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "csls-opt"
-version = "0.4.0"
+version = "0.4.1"
 description = "Open-source modelling toolkit for integrated cutting-stock and lot-sizing (CSLS)"
 readme = "README.md"
 requires-python = ">=3.11"

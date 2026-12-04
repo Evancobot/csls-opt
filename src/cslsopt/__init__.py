@@ -12,7 +12,7 @@ This package intentionally contains no domain-specific (e.g. shipyard) field
 names; industry data enters only through replaceable adapters.
 """
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 from .instance import Instance, StockType, ItemDemand, CuttingParams, Costs
 from .model import (

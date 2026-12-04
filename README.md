@@ -1,6 +1,6 @@
 # CSLS-Opt
 
-> **Status: core MILP, data pipeline and benchmark suite implemented (v0.4.0).**
+> **Status: core MILP, data pipeline and benchmark suite implemented (v0.4.1).**
 > Pattern enumeration, the solver-agnostic integrated cutting-stock / lot-sizing
 > model and a HiGHS backend are validated on tiny instances against an
 > independent brute-force oracle. A JSON instance contract, seed-controlled

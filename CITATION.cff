@@ -1,7 +1,8 @@
 # CITATION.cff — citation metadata for CSLS-Opt (CFF 1.2.0)
-# Every field is a verified fact. The v0.4.0 tag was released on GitHub and
-# archived on Zenodo, which minted DOI 10.5281/zenodo.24817284 (verified
-# against the Zenodo record API).
+# Every field is a verified fact. The v0.4.0 tag was archived on Zenodo as DOI
+# 10.5281/zenodo.24817284. The v0.4.1 release (pre-submission correctness fixes)
+# is archived as a new Zenodo version; its version DOI is back-filled below once
+# the Zenodo record is published (concept DOI 10.5281/zenodo.24817283).
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "CSLS-Opt: an open-source modelling toolkit for integrated cutting-stock and lot-sizing problems"
@@ -16,10 +17,11 @@ contact:
     given-names: "Evan"
     email: "evan.owens.lab@proton.me"
 date-released: 2026-12-04
-version: "0.4.0"
+version: "0.4.1"
 license: Apache-2.0
 repository-code: "https://github.com/Evancobot/csls-opt"
 # Zenodo archive of the v0.4.0 GitHub release (resource type: Software).
+# Replaced with the v0.4.1 version DOI after the new Zenodo record publishes.
 doi: "10.5281/zenodo.24817284"
 url: "https://doi.org/10.5281/zenodo.24817284"
 keywords:

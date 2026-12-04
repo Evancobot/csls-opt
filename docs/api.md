@@ -7,7 +7,7 @@ documented at the end. For task-oriented usage see
 [quickstart.md](quickstart.md); for field-level data rules see
 [instance-format.md](instance-format.md).
 
-- Package version: `__version__` (currently `"0.4.0"`).
+- Package version: `__version__` (currently `"0.4.1"`).
 
 ## Instance data model — `cslsopt.instance`
 
