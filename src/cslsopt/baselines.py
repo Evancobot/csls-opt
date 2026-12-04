@@ -1,6 +1,9 @@
 """Three baseline strategies and material-utilisation measurement.
 
-The strategies form a nested, single-factor comparison on the *same* instance:
+The strategies form a single-factor comparison on the *same* instance
+(adjacent strategies differ by exactly one modelling factor; note that their
+feasible regions are not a nested family because reusable remnants carry an
+inventory holding cost whereas scrap does not):
 
 1. ``sequential`` - each period is solved independently as a one-period model
    with remnant reuse disabled, so there is no cross-period inventory or

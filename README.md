@@ -101,7 +101,7 @@ new application needs only a new adapter, not a new model.
 
 A `SolveResult` carries status, objective value, optimality gap, solve time and
 the full variable map for decoding. The benchmark runner produces
-`data/baseline.csv` across three nested strategies (sequential, integrated
+`data/baseline.csv` across three single-factor strategies (sequential, integrated
 without remnant reuse, full integrated model) and a time/gap stress curve;
 every status and gap is reported honestly, including time limits with no
 incumbent. Further diagnostics (infeasibility cause, shadow prices) are planned.

@@ -89,8 +89,10 @@ solver only backlogs when no feasible on-time solution exists.
 
 - Backend: **HiGHS** via `highspy` (open-source MILP). The interface is
   solver-agnostic so CBC/Gurobi can be added without touching the model.
-- Three strategies on identical instances feed `data/baseline.csv`. They are
-  nested so each adjacent pair differs by exactly one modelling factor:
+- Three strategies on identical instances feed `data/baseline.csv`. They form
+  a single-factor comparison: each adjacent pair differs by exactly one
+  modelling factor (the feasible regions themselves are not nested; see the
+  monotonicity note below):
   1. **`sequential`** - the horizon is split into `T` independent one-period
      models solved in order. Each one-period model disables remnant reuse, so
      there is neither cross-period inventory/backlog carry-over nor any
@@ -106,12 +108,19 @@ solver only backlogs when no feasible on-time solution exists.
   compared against the MILP to prove the model is correct. The runner performs
   this cross-check on a deliberately minimal two-period/two-item instance whose
   pattern space is small enough to enumerate exhaustively.
-- Because each step only relaxes the feasible region, on a proven-optimal
-  instance costs satisfy `full <= no_reuse <= sequential` and full reuse never
-  has lower material utilisation than the scrap model; both properties are
-  asserted in the test suite. Under a finite time budget the integrated models
-  may return an incumbent that still carries backlog, so each result also
-  reports `backlog_units` to make such time-limited solutions transparent.
+- Cost is **not** guaranteed to be monotone across the strategies. The three
+  designs differ by single modelling factors, but they are not a nested
+  feasible-region family: in `full`, a reusable remnant has no discard option
+  and is carried in inventory at `holding_remnant`, whereas `no_reuse` scraps
+  every leftover at zero cost. On the tiny instance `full` (371) therefore
+  costs one unit more than `no_reuse` (370), purely from remnant holding. The
+  robust monotone quantity is material utilisation: reuse never lowers it, so
+  `full` utilisation `>= no_reuse` utilisation, and this property is asserted
+  in the test suite. The large cost saving in the benchmark instead comes from
+  temporal coupling (sequential versus the two integrated strategies). Under a
+  finite time budget the integrated models may return an incumbent that still
+  carries backlog, so each result also reports `backlog_units` to make such
+  time-limited solutions transparent.
 
 ### 7.1 Material utilisation
 

@@ -56,14 +56,21 @@ def test_every_strategy_returns_a_measured_result():
         assert result.solver == "highspy"
 
 
-def test_nested_feasible_sets_give_monotone_cost_and_utilisation():
+def test_reuse_never_lowers_material_utilisation():
     instance = _small_instance()
     results = {r.strategy: r for r in run_all_strategies(instance)}
     seq, no_reuse, full = results[SEQUENTIAL], results[NO_REUSE], results[FULL]
-    # More coupling relaxes the feasible region, so cost cannot increase.
-    assert full.objective <= no_reuse.objective <= seq.objective
-    # Full reuse must never waste more purchased length than the scrap model.
+    # Cost is not monotone across strategies: reusable remnants are carried in
+    # inventory at holding_remnant, while scrap is free, so full can cost more
+    # than no_reuse (observed on the tiny benchmark: 371 vs 370). The robust,
+    # structurally guaranteed direction is utilisation: reusing a remnant can
+    # never waste more purchased length than treating it as scrap.
     assert full.material_utilisation >= no_reuse.material_utilisation
+    # Temporal coupling is the source of the large, reliably beneficial effect:
+    # the integrated no-reuse plan must not cost more than the myopic sequence.
+    assert no_reuse.objective <= seq.objective
+    for result in (seq, no_reuse, full):
+        assert result.objective > 0
 
 
 def test_full_and_no_reuse_match_independent_brute_force():

@@ -116,8 +116,8 @@ reach disk through this API.
 
 ## 5. Compare the three strategies
 
-The benchmark layer runs the nested single-factor comparison described in
-[design.md](design.md) (section 7): `sequential`, `no_reuse` and `full`.
+The benchmark layer runs the single-factor three-strategy comparison described
+in [design.md](design.md) (section 7): `sequential`, `no_reuse` and `full`.
 
 ```python
 from cslsopt import STRATEGIES, run_strategy

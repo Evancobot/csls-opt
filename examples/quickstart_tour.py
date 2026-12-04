@@ -100,7 +100,7 @@ def main() -> None:
     print(f"5. generated '{generated.name}' deterministically "
           f"({len(generated.items)} items, {len(generated.stock)} stock class(es))")
 
-    # 6. Three nested benchmark strategies on the same instance.
+    # 6. Three single-factor benchmark strategies on the same instance.
     print("6. benchmark strategies:")
     for strategy in STRATEGIES:
         outcome = run_strategy(instance, strategy)
