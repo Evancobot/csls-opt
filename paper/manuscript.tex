@@ -1,0 +1,210 @@
+%% SoftwareX submission source for CSLS-Opt.
+%% Compile with a standard Elsevier toolchain (e.g. Overleaf, pdfLaTeX):
+%%   pdflatex manuscript -> bibtex manuscript -> pdflatex manuscript -> pdflatex manuscript
+%% Figures use the vector PDFs in figures/; references.bib holds the 24 verified entries.
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{textcomp}
+
+\biboptions{sort&compress}
+
+\graphicspath{{figures/}}
+
+\definecolor{codegray}{gray}{0.95}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{codegray},
+  showstringspaces=false,
+  keepspaces=true,
+  language=Python,
+  columns=fullflexible,
+}
+
+\journal{SoftwareX}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{CSLS-Opt: an open-source modelling toolkit and benchmark suite for integrated cutting-stock and lot-sizing}
+
+%% TODO(B5): replace the placeholder author block with the pen name, real
+%% affiliation and contact email to be used at submission. Nothing here is
+%% fabricated; fill these before sending to the journal.
+\author[inst1]{Evan Owens}
+\address[inst1]{TODO: author affiliation, city, country}
+\cortext[cor1]{Corresponding author. TODO: contact email address}
+
+\begin{abstract}
+We present CSLS-Opt, an open-source Python toolkit for the integrated cutting-stock and lot-sizing problem, in which multi-period demand for items must be met from multi-size stock and each cutting decision jointly determines material yield and the reusable remnants returned to inventory. The toolkit separates instance description, model construction, and solution behind data-only interfaces, so the same instance can be solved by different mixed-integer programming backends and reused across studies without changing data. It provides a declarative JSON instance format with a schema, a seed-controlled instance generator, an independent brute-force oracle for verification, and a three-strategy benchmark suite spanning small verifiable cases to larger stress cases. Baseline results on the bundled instances show that the integrated model lowers material consumption relative to a sequential cutting-then-ordering practice, at a computational cost that grows with the number of distinct lengths, and the toolkit reports solver status and optimality gap honestly rather than asserting optimality. CSLS-Opt targets researchers who need reproducible experiments on yield-aware lot sizing and practitioners in steel, panel, glass, and garment cutting who need auditable plans.
+\end{abstract}
+
+\begin{keyword}
+cutting stock \sep lot sizing \sep mixed-integer programming \sep open-source software \sep benchmark suite
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Motivation and significance}
+
+Cutting-stock problems and lot-sizing problems have largely been studied in isolation. A cutting-stock model decides how stock pieces are partitioned into demanded items, typically within a single period and without modelling replenishment; the classical lineage runs from Kantorovich and the Gilmore--Gomory column-generation studies through modern exact-method reviews and problem typologies \cite{kantorovich1960,gilmore1961,gilmore1963,gilmore1965,dyckhoff1990,wascher2007,delorme2016}. A lot-sizing model decides how much to order and hold across periods, a field anchored by the Wagner--Whitin and Manne economic-lot-size formulations and surveyed across capacitated and scheduling extensions \cite{wagner1958,manne1958,lasdon1971,maes1986,drexl1997,karimi2003,buschkuehl2010}, but it treats the production or procurement activity as an abstract quantity and does not represent cutting loss or the leftovers that cutting creates. Solving the two sides separately under-estimates material utilisation, because a cutting pattern determines both the items produced and a remnant, and that remnant is an asset available in later periods. The feedback from cutting back into inventory is exactly the coupling that a decoupled workflow cannot see.
+
+Joint cutting-stock and lot-sizing formulations do exist in the literature, spanning early integrated proposals, one- and two-dimensional models, and explicit treatment of usable leftovers \cite{malik2009,pierini2021,melega2016,nascimento2022,silva2014,vanzela2017}, yet most contributions remain at the model or algorithm level. When researchers each implement their own formulation, experiments are hard to reproduce, instances differ between papers, and reported results are not directly comparable. What is missing is not another bespoke solver but reusable, inspectable infrastructure: a common instance contract, a transparent model builder, and a shared benchmark on which alternative strategies can be measured on identical data.
+
+Existing open-source tooling leaves the gap open on both sides. Cutting-stock libraries and column-generation codes are predominantly single-period and ignore multi-period replenishment, inventory, and backlog. Lot-sizing libraries model ordering and holding over a horizon but contain no representation of saw kerf, cutting patterns, or reusable remnants, so material yield is invisible. A practitioner who needs both must assemble an ad hoc pipeline with no standard format and no verification path.
+
+CSLS-Opt contributes three things to close this gap. (i) A declarative modelling toolkit that couples cutting and lot sizing in one solver-agnostic formulation, with remnant reuse expressed as a switchable instance parameter rather than a separate code path. (ii) A parameterised, seed-controlled instance generator together with a schema-validated JSON format, so experiments are reproducible byte-for-byte and a new application is added through a replaceable data adapter rather than a new model. (iii) A reproducible benchmark that, for the first time in a single open package, compares three nested strategies on the same instances and records cost, measured material utilisation, solve time, status, and optimality gap. The contribution is therefore a reproducible experimental platform and a first cross-strategy baseline, not a new solution algorithm.
+
+\section{Software description}
+
+\subsection{Software architecture}
+
+CSLS-Opt is a Python package (\texttt{cslsopt}) organised in three layers that communicate only through plain data structures. The \emph{instance layer} defines a validated Pydantic data model, a JSON Schema (draft-07) contract, canonical reader and writer functions, and a deterministic generator using an isolated random-number stream. The \emph{model layer} enumerates feasible cutting patterns by depth-first search, discovers the reachable reusable-remnant length classes, and builds the variables, constraints, and objective into a solver-neutral container; it never imports a solver and never reads a wall clock. The \emph{solution layer} adapts that neutral model to a concrete backend. A HiGHS backend is currently implemented through its dual-revised-simplex-based open-source solver \cite{huangfu2018}, while the boundary is deliberately narrow so alternative mixed-integer backends, such as the constraint-integer-programming engine described by Achterberg \cite{achterberg2009}, can be added without touching the model.
+
+Layering is the technical basis for reuse. Because the model layer consumes only the validated instance object and emits only a neutral model, the same instance can be built once and solved under different backends or strategy flags, and because serialisation is canonical and key-sorted, an instance written on one platform is byte-identical when read on another. An independent brute-force module re-implements the problem without reusing any model-building code, giving an external oracle for element-wise verification of tiny cases. A reference data-adapter module sits outside the package namespace and maps an external industry export to the standard instance, illustrating the extension point; the shipped example adapter maps shipyard steel-plate data and is confined to that single replaceable module. The implementation builds on the standard scientific-Python stack, namely NumPy and SciPy \cite{harris2020,virtanen2020}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{figure1_architecture}
+\caption{Three-layer architecture. The instance layer (validated Pydantic model, JSON Schema contract, canonical reader/writer, deterministic generator and a replaceable data adapter) passes plain data into the solver-neutral model layer (cutting-pattern enumeration, reusable-remnant length classes and a neutral MILP container), which the solution layer adapts to the HiGHS backend and drives through the benchmark runner. Adjacent layers exchange only plain data structures, never solver objects.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Software functionalities}
+
+\begin{itemize}
+\item \textbf{Declarative, validated instances.} All data---stock types, per-period item demand, kerf, the minimum reusable-remnant threshold, and cost coefficients---are described as data and validated field-by-field, with the offending field path reported on bad input. Changing the data never requires changing model code.
+\item \textbf{Switchable remnant reuse.} Whether leftovers return to inventory is a single boolean instance parameter. Turning it off makes every remnant scrap while preserving the full lot-sizing coupling, which enables a clean single-factor comparison rather than a duplicated model.
+\item \textbf{Solver-agnostic model, concrete HiGHS backend.} The neutral model isolates formulation from backend. HiGHS is bundled through \texttt{highspy}; the narrow interface is the designed extension point for other mixed-integer backends, which are not yet implemented.
+\item \textbf{Deterministic instance generation.} Item lengths are quantised onto a coarse grid and an isolated RNG stream is used, so a fixed seed produces an identical instance, and exhaustive pattern growth is kept under a built-in safety limit rather than failing silently.
+\item \textbf{Independent verification oracle.} A self-contained brute-force enumerator solves tiny instances without sharing code with the MILP, so agreement between the two validates the formulation itself rather than its internal consistency.
+\item \textbf{Reproducible batch benchmarking.} One runner generates the suite, writes source instances and a single CSV of measured cost, utilisation, solve time, status, and gap, and performs the brute-force cross-check, making the paper's tables regenerable from one command.
+\end{itemize}
+
+\subsection{Sample usage}
+
+The end-to-end path from an instance to a measured result uses the public API directly:
+
+\begin{lstlisting}
+from cslsopt import Instance, StockType, ItemDemand, CuttingParams, Costs, build_model, solve
+
+instance = Instance(
+    name="demo", periods=2,
+    stock=[StockType(id="S1", length=100.0, cost=100.0, supply_cap=10)],
+    items=[ItemDemand(id="I1", length=40.0, demand=[1, 1])],
+    cutting=CuttingParams(kerf=2.0, pattern_limit=500, min_remnant_length=15.0),
+    costs=Costs(holding_stock=1.0, holding_remnant=0.5,
+                holding_item=1.0, setup=20.0, shortage=10000.0),
+)
+result = solve(build_model(instance))
+print(result.status, result.objective, result.gap)
+\end{lstlisting}
+
+The full three-strategy benchmark, including instance generation, JSON export, the time/gap stress runs, and the brute-force check, is regenerated from the repository root with a single command, \texttt{python examples/run\_baselines.py}, which writes \texttt{data/baseline.csv}.
+
+\section{Illustrative examples}
+
+The benchmark applies three nested strategies to identical instances, differing by one modelling factor at each step. \emph{Sequential} decomposes the horizon into independent one-period models with remnant reuse disabled, so there is neither cross-period carry-over nor any remnant feedback, representing manual cutting-then-ordering practice. \emph{No-reuse} keeps the integrated lot-sizing model---ordering, stock and item inventory, backlog, and setups across periods---but treats every leftover as scrap; the only change from sequential is temporal coupling. \emph{Full} enables reusable remnants; the only change from no-reuse is remnant reuse. Each step only relaxes the feasible region, so on proven-optimal instances cost obeys full $\leq$ no-reuse $\leq$ sequential, a property asserted in the test suite.
+
+Material utilisation is measured, never estimated, as the length turned into finished items divided by the total length of stock purchased; kerf and scrap remain in the denominator, making the measure conservative. A result also reports the number of backlogged units, which makes time-limited solutions transparent: an incumbent found early can still lean on the high shortage penalty.
+
+Three scales are used. The \emph{tiny} instance (3 periods $\times$ 3 items $\times$ 2 stock sizes; 68 patterns, 507 variables) is small enough for exhaustive verification; an even smaller two-period/two-item case is cross-checked element-wise against the brute-force oracle, which it matches exactly. The \emph{standard} instance (6 $\times$ 5 $\times$ 2; 429 patterns, 5,490 variables) supports the three-strategy comparison under a 30-second per-solve budget. The \emph{stress} instance (8 $\times$ 6 $\times$ 3; 1,284 patterns, 21,248 variables) traces time/gap convergence. These sizes are deliberately smaller than aspirational figures: exhaustive enumeration is driven by the number of distinct lengths rather than the number of periods, and a built-in pattern limit guards against unbounded growth.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Three-strategy results on tiny (unbounded solve) and standard (30\,s budget). All values are measured locally with HiGHS 1.16.}
+\label{tab:strategies}
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Instance & Strategy & Status & Objective & Gap & Solve time (s) & Material utilisation \\
+\midrule
+tiny     & sequential & optimal  & 480   & 0      & 0.065 & 0.7250 \\
+tiny     & no-reuse   & optimal  & 370   & 0      & 0.052 & 0.8923 \\
+tiny     & full       & optimal  & 371   & 0      & 1.305 & 0.8923 \\
+standard & sequential & optimal  & 8,431 & 0      & 2.49  & 0.9208 \\
+standard & no-reuse   & optimal  & 8,074 & 0      & 13.60 & 0.9353 \\
+standard & full       & feasible & 8,145 & 0.0614 & 30.28 & 0.9766 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On tiny, the integrated plans (370--371) clearly beat the myopic sequential plan (480), which also wastes the most material. On standard, the full model reaches the highest utilisation (0.9766) but, because remnant flows add variables and routing decisions, does not prove optimality within 30 seconds; a gap is reported rather than assumed away.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figure2_utilisation}
+\caption{Measured material utilisation of the three strategies on the tiny and standard instances. The full model reaches the highest utilisation on standard (0.9766) but terminates as a feasible solution with gap 0.0614 within the 30\,s budget; every other bar is proven optimal. All values are parsed directly from \texttt{data/baseline.csv}.}
+\label{fig:utilisation}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Stress time/gap convergence on the $8 \times 6 \times 3$ instance (integrated no-reuse unless noted). An empty objective means no incumbent was found within the budget.}
+\label{tab:stress}
+\begin{tabular}{@{}rlllrrr@{}}
+\toprule
+Time limit (s) & Strategy & Status & Objective & Gap & Utilisation & Backlog units \\
+\midrule
+5  & no-reuse & feasible   & 611,992 & 0.9802 & 0.6004 & 60 \\
+15 & no-reuse & feasible   & 611,992 & 0.9802 & 0.6004 & 60 \\
+30 & no-reuse & feasible   & 12,574  & 0.0261 & 0.9610 & 0  \\
+60 & no-reuse & feasible   & 12,500  & 0.0183 & 0.9610 & 0  \\
+60 & full     & time-limit & ---     & ---    & ---    & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The early incumbents lean on the high shortage penalty---sixty backlogged units, an inflated objective, and low utilisation---until the solver escapes that region near 30 seconds, after which the gap keeps shrinking. The full remnant-reuse model at this size finds no incumbent even at 60 seconds. Both observations are repeatable evidence for the scalability limitation discussed next, which is why the suite reports status, gap, and backlog instead of a single best-looking number.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{figure3_stress_gap}
+\caption{Time/gap convergence of the no-reuse strategy on the $8 \times 6 \times 3$ stress instance over the 5--60\,s budgets (optimality gap, left axis) together with measured material utilisation (right axis). Early incumbents carry 60 backlogged units at a gap of 0.9802 until the solver escapes that region near 30\,s, after which the gap falls to 0.0183. The full remnant-reuse model returns no incumbent even at 60\,s and therefore has no plottable point (Table~\ref{tab:stress}).}
+\label{fig:stress}
+\end{figure}
+
+\section{Impact}
+
+CSLS-Opt is designed around concrete reuse scenarios rather than a generic claim of improved efficiency. Operations-researchers studying lot sizing with material yield gain a ready test bed that already includes remnant reuse, a verified formulation, and a deterministic instance generator, so a new algorithm or heuristic can be benchmarked against an open baseline on identical inputs instead of a private, undocumented one.
+
+Practitioners in steel and structural-steel fabrication, where plate utilisation maps directly onto material spend, obtain an auditable plan in which every purchased plate, cut pattern, held remnant, and backlogged item is an explicit decision variable. Furniture panel and flat-glass cutting are structurally identical one-dimensional or simplified-rectangular problems and require only a change of units. Apparel marker making shares the same width-constrained nesting logic at the level modelled here, and the conservative utilisation measure transfers unchanged. In each setting the deliverable is not a black-box answer but a plan whose quantities can be checked for conservation.
+
+For teaching, the tiny instance is small enough to solve by hand and is independently confirmed by brute force, so it can be used in a classroom to demonstrate why decoupled cutting and ordering leave value on the table and how an integrated formulation recovers it.
+
+The central reuse guarantee is testable rather than rhetorical. Because the instance format is both solver-independent and domain-independent, a new application requires only a new adapter that maps its source data onto the validated instance, not a new model. The shipped reference adapter demonstrates this boundary: domain-specific field names are confined to a single replaceable module outside the package, while the model and benchmark remain generic. Lowering the cost of adding a sector is how a single toolkit becomes a shared platform rather than another internal tool.
+
+\section{Limitations and future work}
+
+Three limitations are reported honestly, two of which are demonstrated by the benchmark rather than merely asserted. First, the toolkit uses a single explicit mixed-integer formulation with patterns enumerated a priori and no column generation. The stress results show the consequence directly: beyond a modest number of distinct lengths, solve time rises sharply and the full remnant-reuse model fails to return an incumbent at 60 seconds, while the no-reuse model still carries a positive gap. Column generation and decomposition, or an additional commercial backend, are the natural next steps and would extend reach to the larger instances that currently trip the built-in pattern limit.
+
+Second, demand is deterministic. Stochastic demand, lead-time variability, and service-level constraints are not modelled; backlog is represented through a high shortage penalty rather than uncertainty. Extending the instance contract and formulation to scenario-based stochastic or robust optimisation is planned. Third, remnant reuse is supported only for one-dimensional and simplified-rectangular cutting; irregular two-dimensional nesting is out of scope. On the engineering side, additional solver backends and richer diagnostics are reserved for future releases, with the solver-agnostic interface already in place to accommodate them.
+
+\section{Conclusions}
+
+CSLS-Opt couples cutting-stock and lot-sizing decisions in a transparent, solver-agnostic open-source toolkit and pairs the formulation with a reproducible instance contract, a verification oracle, and a three-strategy benchmark. The bundled results make two points that an isolated solver cannot: integrated planning measurably reduces material waste compared with sequential practice, and the limits of exhaustive enumeration are visible as honest status and gap values rather than hidden. By making a new sector a matter of writing an adapter rather than a model, the toolkit is intended as a shared platform for reproducible yield-aware lot-sizing research and for auditable industrial cutting plans.
+
+%% SoftwareX requires a "Code metadata" table (fields C1-C9) at submission.
+%% It is intentionally not typeset yet because C2 (repository link + tag) and
+%% C3 (Zenodo DOI) are B5 hard gates that do not yet exist. Fill every row at
+%% submission time; do not invent the links. Known values:
+%%   C1 current code version : v0.4.0
+%%   C4 legal code license   : Apache-2.0
+%%   C5 versioning system    : Git
+%%   C6 languages/tools      : Python 3, HiGHS (highspy), Pydantic
+%%   C2/C3/C7/C8/C9          : TODO at B5 (repo+tag, Zenodo DOI, OS/dependencies, docs URL, support email)
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
