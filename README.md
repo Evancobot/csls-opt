@@ -32,6 +32,17 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
+The `dev` extra adds `pytest`. Add the optional `figures` extra
+(`pip install -e ".[figures]"`) only if you want to regenerate the manuscript
+figures; the runtime dependencies are unchanged.
+
+### Documentation
+
+- [Quickstart](docs/quickstart.md) — install, build, solve, serialise and verify in five minutes.
+- [Instance format](docs/instance-format.md) — every JSON field, default and validation rule.
+- [API reference](docs/api.md) — all public symbols exported by the `cslsopt` package.
+- [Model design](docs/design.md) — mathematical formulation, modelling decisions and measured limitations.
+
 ## 4. Run
 
 The Python API is the current entry point (a CLI ships with the next milestone):
@@ -56,6 +67,13 @@ Run the tests, including the brute-force oracle agreement:
 
 ```bash
 pytest -q
+```
+
+Run the self-contained API tour (build, solve, JSON round-trip, three
+strategies and the brute-force check; writes only into the system temp dir):
+
+```bash
+python examples/quickstart_tour.py
 ```
 
 Reproduce the benchmark suite (regenerates `data/instances/` and
@@ -105,9 +123,10 @@ schema/     declarative instance contract (JSON Schema) + minimal example
 src/cslsopt/  instance / model / brute / solve / io_json / generator / baselines
 adapters/   domain CSV -> standard instance (replaceable reference plugins)
 tests/      pytest, including brute-force oracle on tiny instances
-examples/   reproducible benchmark runner
+examples/   quickstart tour, benchmark runner and figure generator
+docs/       quickstart, instance-format, API reference and model design
 data/       benchmark instances and baseline results
-paper/      companion SoftwareX manuscript
+paper/      companion SoftwareX manuscript (Markdown + elsarticle LaTeX)
 ```
 
 ## Roadmap
