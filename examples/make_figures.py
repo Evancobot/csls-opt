@@ -52,6 +52,10 @@ plt.rcParams.update(
         "figure.dpi": 150,
         "savefig.dpi": 300,
         "savefig.bbox": "tight",
+        # Embed editable TrueType fonts instead of Type3 outline fonts;
+        # Type3 fonts are rejected or discouraged by journal submission systems.
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
         "axes.grid": True,
         "grid.color": "#DDDDDD",
         "grid.linewidth": 0.6,
