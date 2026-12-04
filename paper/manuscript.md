@@ -4,7 +4,7 @@
 > All quantitative claims are produced by the committed benchmark runner (`examples/run_baselines.py`)
 > and stored in `data/baseline.csv`; they are reproduced locally with fixed seeds, never estimated.
 > Figures are generated from measured data by `examples/make_figures.py` (vector PDF plus 300-dpi PNG in
-> `paper/figures/`; Figure 1 is a structural diagram with no data). References [1]–[24]
+> `paper/figures/`; Figure 1 is a structural diagram with no data). References [1]–[23]
 > have been verified item-by-item against Crossref/publisher records (every entry carries a DOI).
 
 ## Abstract
@@ -123,6 +123,40 @@ Second, demand is deterministic. Stochastic demand, lead-time variability, and s
 ## 6. Conclusions
 
 CSLS-Opt couples cutting-stock and lot-sizing decisions in a transparent, solver-agnostic open-source toolkit and pairs the formulation with a reproducible instance contract, a verification oracle, and a three-strategy benchmark. The bundled results make two points that an isolated solver cannot: integrated planning measurably reduces material waste compared with sequential practice, and the limits of exhaustive enumeration are visible as honest status and gap values rather than hidden. By making a new sector a matter of writing an adapter rather than a model, the toolkit is intended as a shared platform for reproducible yield-aware lot-sizing research and for auditable industrial cutting plans.
+
+## Acknowledgements
+
+No acknowledgements to declare. This work was conducted independently without institutional support.
+
+## Declaration of competing interest
+
+The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+## Funding
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+## Data and code availability
+
+The software, benchmark instances, measured results, and scripts used to generate the figures are publicly available in the GitHub repository <https://github.com/Evancobot/csls-opt> (directories `src/`, `data/`, and `examples/`). The released version described in this paper (v0.4.1) is permanently archived as a reproducible capsule on Zenodo at <https://doi.org/10.5281/zenodo.24821454>, under the concept DOI <https://doi.org/10.5281/zenodo.24817283>. All benchmark numbers in the tables are produced from the committed data file `data/baseline.csv` and can be regenerated with the fixed-seed scripts in the same repository.
+
+## CRediT authorship contribution statement
+
+**Evan Owens**: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Project administration.
+
+## Code metadata
+
+| Code metadata label | Description |
+|---|---|
+| C1 Current code version | v0.4.1 |
+| C2 Permanent link to code/repository used for this code version | <https://github.com/Evancobot/csls-opt/tree/v0.4.1> |
+| C3 Permanent link to Reproducible Capsule | <https://doi.org/10.5281/zenodo.24821454> |
+| C4 Legal Code License | Apache License 2.0 (SPDX: Apache-2.0) |
+| C5 Code versioning system used | Git |
+| C6 Software code languages, tools, and services used | Python (≥3.11); HiGHS via `highspy`; Pydantic; pandas; NumPy; matplotlib (optional, figures only) |
+| C7 Compilation requirements, operating environments & dependencies | Pure Python, no compilation; runs on Linux/macOS/Windows; Python ≥3.11; runtime dependencies `pydantic`≥2.5, `highspy`≥1.7, `pandas`≥2.1; development: `pytest`≥8.0 |
+| C8 Link to developer documentation/manual | <https://github.com/Evancobot/csls-opt/tree/v0.4.1/docs> (quickstart, instance format, API reference) plus `README.md` |
+| C9 Support email for questions | `evan.owens.lab@proton.me` |
 
 ## References
 

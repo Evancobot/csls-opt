@@ -1,7 +1,7 @@
 %% SoftwareX submission source for CSLS-Opt.
 %% Compile with a standard Elsevier toolchain (e.g. Overleaf, pdfLaTeX):
 %%   pdflatex manuscript -> bibtex manuscript -> pdflatex manuscript -> pdflatex manuscript
-%% Figures use the vector PDFs in figures/; references.bib holds the 24 verified entries.
+%% Figures use the vector PDFs in figures/; references.bib holds the 23 verified entries.
 \documentclass[preprint,12pt,a4paper]{elsarticle}
 
 \usepackage[T1]{fontenc}
@@ -13,6 +13,8 @@
 \usepackage{xcolor}
 \usepackage{textcomp}
 \usepackage{url}
+\usepackage{xurl}
+\usepackage{array}
 \usepackage{orcidlink}
 
 \biboptions{sort&compress}
@@ -200,36 +202,59 @@ Second, demand is deterministic. Stochastic demand, lead-time variability, and s
 
 CSLS-Opt couples cutting-stock and lot-sizing decisions in a transparent, solver-agnostic open-source toolkit and pairs the formulation with a reproducible instance contract, a verification oracle, and a three-strategy benchmark. The bundled results make two points that an isolated solver cannot: integrated planning measurably reduces material waste compared with sequential practice, and the limits of exhaustive enumeration are visible as honest status and gap values rather than hidden. By making a new sector a matter of writing an adapter rather than a model, the toolkit is intended as a shared platform for reproducible yield-aware lot-sizing research and for auditable industrial cutting plans.
 
+\section*{Acknowledgements}
+
+No acknowledgements to declare. This work was conducted independently without institutional support.
+
+\section*{Declaration of competing interest}
+
+The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and code availability}
+
+The software, benchmark instances, measured results, and scripts used to generate the figures are publicly available in the GitHub repository \url{https://github.com/Evancobot/csls-opt} (directories \texttt{src/}, \texttt{data/}, and \texttt{examples/}). The released version described in this paper (v0.4.1) is permanently archived as a reproducible capsule on Zenodo at \url{https://doi.org/10.5281/zenodo.24821454}, under the concept DOI \url{https://doi.org/10.5281/zenodo.24817283}. All benchmark numbers in the tables are produced from the committed data file \texttt{data/baseline.csv} and can be regenerated with the fixed-seed scripts in the same repository.
+
+\section*{CRediT authorship contribution statement}
+
+\textbf{Evan Owens}: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization, Project administration.
+
 %% =====================================================================
-%% SoftwareX "Code metadata" table (C1-C9), finalised here for copy-paste
-%% into the submission portal. It is kept as a comment because it is portal
-%% metadata, not part of the seven-section manuscript. Every value is a
-%% verified fact. Both the public repository (C2) and the archived
-%% reproducible capsule (C3) are live. The current v0.4.1 release is archived
-%% as DOI 10.5281/zenodo.24821454 with the creator ORCID linked. It supersedes
-%% v0.4.0 (DOI 10.5281/zenodo.24817284); both versions are under concept DOI
-%% 10.5281/zenodo.24817283, which always resolves to the latest version.
-%%
-%%   C1 Current code version              : v0.4.1
-%%   C2 Permanent link to code/repository : https://github.com/Evancobot/csls-opt/tree/v0.4.1
-%%   C3 Permanent link to Reproducible Capsule : https://doi.org/10.5281/zenodo.24821454
-%%   C4 Legal Code License                : Apache License 2.0 (SPDX: Apache-2.0)
-%%   C5 Code versioning system            : Git
-%%   C6 Languages, tools, services        : Python (>=3.11); HiGHS via highspy; Pydantic;
-%%                                          pandas; NumPy; matplotlib (optional, figures only)
-%%   C7 Compilation requirements, OS & dependencies : Pure Python, no compilation; runs on
-%%                                          Linux/macOS/Windows; Python >=3.11; runtime deps
-%%                                          pydantic>=2.5, highspy>=1.7, pandas>=2.1; dev: pytest>=8.0
-%%   C8 Link to developer documentation   : https://github.com/Evancobot/csls-opt/tree/v0.4.1/docs
-%%                                          (quickstart, instance-format, API) plus README.md
-%%   C9 Support email                     : evan.owens.lab@proton.me
-%%
-%% C3 history: v0.4.0 was archived 2026-12-04 as DOI 10.5281/zenodo.24817284.
-%% v0.4.1 (this release) corrects the non-nested strategy cost claim, removes
-%% the unused SciPy citation, and sets A4; it is published as the next Zenodo
-%% version, DOI 10.5281/zenodo.24821454, under concept DOI 10.5281/zenodo.24817283
-%% with the creator ORCID 0009-0007-2089-272X linked.
+%% Visible SoftwareX "Code metadata" table (C1-C9), required by the
+%% SoftwareX Guide for Authors. Every value is a verified fact for v0.4.1,
+%% archived as DOI 10.5281/zenodo.24821454 (creator ORCID linked), which
+%% supersedes v0.4.0 (DOI 10.5281/zenodo.24817284); both versions are under
+%% concept DOI 10.5281/zenodo.24817283, which always resolves to the latest.
 %% =====================================================================
+\section*{Code metadata}
+
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabular}{|@{\,}>{\raggedright\arraybackslash}p{0.32\linewidth}|>{\raggedright\arraybackslash}p{0.62\linewidth}@{\,}|}
+\hline
+\textbf{Code metadata label} & \textbf{Description} \\
+\hline
+C1 Current code version & v0.4.1 \\
+\hline
+C2 Permanent link to code/repository used for this code version & \url{https://github.com/Evancobot/csls-opt/tree/v0.4.1} \\
+\hline
+C3 Permanent link to Reproducible Capsule & \url{https://doi.org/10.5281/zenodo.24821454} \\
+\hline
+C4 Legal Code License & Apache License 2.0 (SPDX: Apache-2.0) \\
+\hline
+C5 Code versioning system used & Git \\
+\hline
+C6 Software code languages, tools, and services used & Python ($\geq$3.11); HiGHS via \texttt{highspy}; Pydantic; pandas; NumPy; matplotlib (optional, figures only) \\
+\hline
+C7 Compilation requirements, operating environments \& dependencies & Pure Python, no compilation; runs on Linux/macOS/Windows; Python $\geq$3.11; runtime dependencies \texttt{pydantic}$\geq$2.5, \texttt{highspy}$\geq$1.7, \texttt{pandas}$\geq$2.1; development: \texttt{pytest}$\geq$8.0 \\
+\hline
+C8 Link to developer documentation/manual & \url{https://github.com/Evancobot/csls-opt/tree/v0.4.1/docs} (quickstart, instance format, API reference) plus \texttt{README.md} \\
+\hline
+C9 Support email for questions & \texttt{evan.owens.lab@proton.me} \\
+\hline
+\end{tabular}
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

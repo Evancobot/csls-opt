@@ -35,3 +35,4 @@ paper/*.toc
 paper/*.fls
 paper/*.fdb_latexmk
 paper/manuscript.pdf
+paper/cover_letter.pdf

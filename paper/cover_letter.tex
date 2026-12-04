@@ -1,0 +1,53 @@
+%% Cover letter for the SoftwareX submission of CSLS-Opt.
+%% Standalone document (not part of the manuscript); compile separately with
+%% pdflatex. Uses only generic packages so it builds with the same MiKTeX toolchain.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[hmargin=1in, vmargin=1in]{geometry}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+\begin{document}
+
+\today
+
+\medskip
+The Editors\\
+\emph{SoftwareX}\\
+Elsevier
+
+\medskip
+Dear Editors,
+
+I am pleased to submit the original software article titled \textbf{``CSLS-Opt: an open-source Python modelling toolkit for integrated cutting-stock and lot-sizing problems and benchmark suite''} for consideration as a \emph{SoftwareX article}.
+
+The manuscript describes CSLS-Opt, an open-source Python toolkit that couples the one-dimensional cutting-stock problem with capacitated lot sizing in a single, solver-agnostic mixed-integer formulation. The software provides a validated instance contract, a deterministic instance generator, an independent brute-force verification oracle, and a three-strategy benchmark that reports cost, measured material utilisation, solve time, solver status, and optimality gap. A reference adapter demonstrates how a domain-specific data source maps onto the generic model while keeping the package free of business-specific code.
+
+I believe the work fits the aims and scope of \emph{SoftwareX}: its contribution is the reusable, well-tested software and its reproducible benchmark rather than a purely theoretical result. The package is fully implemented (49 passing tests), documented, and released under the Apache License 2.0. The released version described in the paper is publicly archived with a permanent DOI, and every benchmark number in the manuscript can be regenerated from committed data with fixed-seed scripts.
+
+This manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. It has a single author, who is responsible for the entire work. I declare no competing interests and no external funding. All data and code required to reproduce the reported results are publicly available:
+
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item Source code and documentation: \url{https://github.com/Evancobot/csls-opt}
+  \item Archived release (v0.4.1), Zenodo: \url{https://doi.org/10.5281/zenodo.24821454}
+\end{itemize}
+
+I am the sole corresponding author and can be reached at the email address below. Thank you for your time and for considering this submission. I look forward to your response.
+
+\medskip
+Yours sincerely,
+
+\medskip
+\textbf{Evan Owens}\\
+Independent researcher, China\\
+ORCID: \url{https://orcid.org/0009-0007-2089-272X}\\
+E-mail: \texttt{evan.owens.lab@proton.me}
+
+\end{document}
