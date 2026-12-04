@@ -202,12 +202,12 @@ CSLS-Opt couples cutting-stock and lot-sizing decisions in a transparent, solver
 %% SoftwareX "Code metadata" table (C1-C9), finalised here for copy-paste
 %% into the submission portal. It is kept as a comment because it is portal
 %% metadata, not part of the seven-section manuscript. Every value is a
-%% verified fact; the only pending rows are C2 (repo+tag) and C3 (Zenodo
-%% DOI), which cannot exist before the public release and must be filled in
-%% then rather than invented now.
+%% verified fact. The public repository (C2) is now live; only C3 (the Zenodo
+%% DOI) remains pending because it cannot exist until the v0.4.0 tag is
+%% archived, and it must be filled in then rather than invented now.
 %%
 %%   C1 Current code version              : v0.4.0
-%%   C2 Permanent link to code/repository : PENDING  https://github.com/Evancobot/csls-opt  (tag v0.4.0)
+%%   C2 Permanent link to code/repository : https://github.com/Evancobot/csls-opt/tree/v0.4.0
 %%   C3 Permanent link to Reproducible Capsule : PENDING  Zenodo DOI of the v0.4.0 archive
 %%   C4 Legal Code License                : Apache License 2.0 (SPDX: Apache-2.0)
 %%   C5 Code versioning system            : Git
@@ -216,13 +216,13 @@ CSLS-Opt couples cutting-stock and lot-sizing decisions in a transparent, solver
 %%   C7 Compilation requirements, OS & dependencies : Pure Python, no compilation; runs on
 %%                                          Linux/macOS/Windows; Python >=3.11; runtime deps
 %%                                          pydantic>=2.5, highspy>=1.7, pandas>=2.1; dev: pytest>=8.0
-%%   C8 Link to developer documentation   : README.md and docs/ (quickstart, instance-format, API)
-%%                                          inside the repository; portal URL added once C2 exists
+%%   C8 Link to developer documentation   : https://github.com/Evancobot/csls-opt/tree/v0.4.0/docs
+%%                                          (quickstart, instance-format, API) plus README.md
 %%   C9 Support email                     : evan.owens.lab@proton.me
 %%
-%% Release order that closes C2/C3: commit pending files -> rename master to
-%% main -> create PUBLIC repo Evancobot/csls-opt -> push -> tag v0.4.0 ->
-%% archive the tag on Zenodo -> paste the repo link (C2) and DOI (C3).
+%% Release order that closes C3: tag v0.4.0 and push it -> archive the tag on
+%% Zenodo -> paste the DOI here (C3) and into CITATION.cff (doi/url), then set
+%% date-released to the tag date. C2 is now a live public link.
 %% =====================================================================
 
 \bibliographystyle{elsarticle-num}
