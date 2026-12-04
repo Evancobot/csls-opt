@@ -8,10 +8,8 @@ title: "CSLS-Opt: an open-source modelling toolkit for integrated cutting-stock 
 authors:
   - family-names: "Owens"
     given-names: "Evan"
-# SoftwareX uses a single corresponding author. Add affiliation / ORCID
-# here once the manuscript metadata is finalised:
-#   affiliation: "TODO: institution (B5)"
-#   orcid: "https://orcid.org/0000-0000-0000-0000"
+# ORCID registered under the pen name; no institutional affiliation by choice.
+    orcid: "https://orcid.org/0009-0007-2089-272X"
 # Public contact mailbox registered under the pen name.
 contact:
   - family-names: "Owens"

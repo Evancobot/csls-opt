@@ -13,6 +13,7 @@
 \usepackage{xcolor}
 \usepackage{textcomp}
 \usepackage{url}
+\usepackage{orcidlink}
 
 \biboptions{sort&compress}
 
@@ -39,8 +40,9 @@
 \title{CSLS-Opt: an open-source modelling toolkit and benchmark suite for integrated cutting-stock and lot-sizing}
 
 %% Pen name only; affiliation deliberately kept non-specific at the author's
-%% request (no institution, department or city disclosed).
-\author[inst1]{Evan Owens}
+%% request (no institution, department or city disclosed). The ORCID iD is
+%% registered under the pen name and a dedicated public mailbox.
+\author[inst1]{Evan Owens\,\orcidlink{0009-0007-2089-272X}}
 \address[inst1]{Independent researcher, China}
 %% Dedicated public mailbox registered under the pen name; the private login
 %% address is kept out of the public record and out of every git commit.
@@ -94,9 +96,9 @@ Layering is the technical basis for reuse. Because the model layer consumes only
 
 \subsection{Sample usage}
 
-The end-to-end path from an instance to a measured result uses the public API directly:
+The end-to-end path from an instance to a measured result uses the public API directly, as shown in Listing~\ref{lst:api}.
 
-\begin{lstlisting}
+\begin{lstlisting}[float, caption={End-to-end use of the public API: a validated instance is built from data-only components, passed to the model constructor, and solved by the HiGHS backend, which returns status, objective and optimality gap.}, label={lst:api}]
 from cslsopt import Instance, StockType, ItemDemand, CuttingParams, Costs, build_model, solve
 
 instance = Instance(
