@@ -12,6 +12,7 @@
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{textcomp}
+\usepackage{url}
 
 \biboptions{sort&compress}
 
@@ -109,7 +110,7 @@ result = solve(build_model(instance))
 print(result.status, result.objective, result.gap)
 \end{lstlisting}
 
-The full three-strategy benchmark, including instance generation, JSON export, the time/gap stress runs, and the brute-force check, is regenerated from the repository root with a single command, \texttt{python examples/run\_baselines.py}, which writes \texttt{data/baseline.csv}.
+The full three-strategy benchmark, including instance generation, JSON export, the time/gap stress runs, and the brute-force check, is regenerated from the repository root with a single command, \path{python examples/run_baselines.py}, which writes \path{data/baseline.csv}.
 
 \section{Illustrative examples}
 
@@ -121,7 +122,8 @@ Three scales are used. The \emph{tiny} instance (3 periods $\times$ 3 items $\ti
 
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Three-strategy results on tiny (unbounded solve) and standard (30\,s budget). All values are measured locally with HiGHS 1.16.}
 \label{tab:strategies}
 \begin{tabular}{@{}llllrrr@{}}
@@ -149,7 +151,8 @@ On tiny, the integrated plans (370--371) clearly beat the myopic sequential plan
 
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Stress time/gap convergence on the $8 \times 6 \times 3$ instance (integrated no-reuse unless noted). An empty objective means no incumbent was found within the budget.}
 \label{tab:stress}
 \begin{tabular}{@{}rlllrrr@{}}

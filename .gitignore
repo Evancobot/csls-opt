@@ -24,3 +24,14 @@ outputs/
 .DS_Store
 .idea/
 .vscode/
+
+# LaTeX build outputs (manuscript sources and figures/ stay tracked)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.spl
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/manuscript.pdf
