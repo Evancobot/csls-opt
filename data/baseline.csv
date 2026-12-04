@@ -1,0 +1,12 @@
+instance,strategy,objective,material_utilization,solve_time_s,gap,solver,version
+tiny,sequential,480,0.725,0.0649765,0,highspy,0.4.0
+tiny,no_reuse,370,0.892308,0.051922,0,highspy,0.4.0
+tiny,full,371,0.892308,1.30481,0,highspy,0.4.0
+standard_tl30s,sequential,8431,0.920755,2.49108,0,highspy,0.4.0
+standard_tl30s,no_reuse,8074,0.935256,13.5984,0,highspy,0.4.0
+standard_tl30s,full,8145,0.976573,30.2758,0.0614487,highspy,0.4.0
+stress_tl5s,no_reuse,611992,0.600449,15.0842,0.980155,highspy,0.4.0
+stress_tl15s,no_reuse,611992,0.600449,16.2441,0.980155,highspy,0.4.0
+stress_tl30s,no_reuse,12574,0.961028,30.0171,0.0260856,highspy,0.4.0
+stress_tl60s,no_reuse,12500,0.961028,61.3183,0.01832,highspy,0.4.0
+stress_tl60s,full,,,278.333,,highspy,0.4.0

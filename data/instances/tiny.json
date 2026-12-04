@@ -1,0 +1,60 @@
+{
+  "allow_remnant_reuse": true,
+  "costs": {
+    "holding_item": 1.0,
+    "holding_remnant": 0.5,
+    "holding_stock": 1.0,
+    "setup": 20.0,
+    "shortage": 10000.0
+  },
+  "cutting": {
+    "kerf": 2.0,
+    "min_remnant_length": 15.0,
+    "pattern_limit": 500
+  },
+  "items": [
+    {
+      "demand": [
+        1,
+        1,
+        1
+      ],
+      "id": "I1",
+      "length": 40.0
+    },
+    {
+      "demand": [
+        1,
+        0,
+        1
+      ],
+      "id": "I2",
+      "length": 55.0
+    },
+    {
+      "demand": [
+        0,
+        1,
+        1
+      ],
+      "id": "I3",
+      "length": 30.0
+    }
+  ],
+  "name": "tiny_3x3x2_seed0",
+  "periods": 3,
+  "stock": [
+    {
+      "cost": 100.0,
+      "id": "S1",
+      "length": 100.0,
+      "supply_cap": 10
+    },
+    {
+      "cost": 125.0,
+      "id": "S2",
+      "length": 125.0,
+      "supply_cap": 10
+    }
+  ]
+}

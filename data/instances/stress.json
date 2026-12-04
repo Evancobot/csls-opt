@@ -1,0 +1,123 @@
+{
+  "allow_remnant_reuse": true,
+  "costs": {
+    "holding_item": 1.0,
+    "holding_remnant": 0.5,
+    "holding_stock": 1.0,
+    "setup": 20.0,
+    "shortage": 10000.0
+  },
+  "cutting": {
+    "kerf": 2.0,
+    "min_remnant_length": 30.0,
+    "pattern_limit": 5000
+  },
+  "items": [
+    {
+      "demand": [
+        5,
+        3,
+        4,
+        6,
+        2,
+        5,
+        3,
+        6
+      ],
+      "id": "I1",
+      "length": 25.0
+    },
+    {
+      "demand": [
+        5,
+        3,
+        5,
+        8,
+        4,
+        5,
+        5,
+        5
+      ],
+      "id": "I2",
+      "length": 30.0
+    },
+    {
+      "demand": [
+        5,
+        5,
+        7,
+        3,
+        7,
+        5,
+        2,
+        5
+      ],
+      "id": "I3",
+      "length": 40.0
+    },
+    {
+      "demand": [
+        7,
+        4,
+        4,
+        7,
+        5,
+        1,
+        6,
+        4
+      ],
+      "id": "I4",
+      "length": 55.0
+    },
+    {
+      "demand": [
+        8,
+        3,
+        7,
+        6,
+        5,
+        4,
+        5,
+        2
+      ],
+      "id": "I5",
+      "length": 65.0
+    },
+    {
+      "demand": [
+        7,
+        5,
+        7,
+        5,
+        6,
+        4,
+        4,
+        9
+      ],
+      "id": "I6",
+      "length": 70.0
+    }
+  ],
+  "name": "gen_p8_i6_s3_seed1",
+  "periods": 8,
+  "stock": [
+    {
+      "cost": 120.0,
+      "id": "S1",
+      "length": 120.0,
+      "supply_cap": 40
+    },
+    {
+      "cost": 150.0,
+      "id": "S2",
+      "length": 150.0,
+      "supply_cap": 40
+    },
+    {
+      "cost": 180.0,
+      "id": "S3",
+      "length": 180.0,
+      "supply_cap": 40
+    }
+  ]
+}

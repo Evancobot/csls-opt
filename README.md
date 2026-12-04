@@ -1,11 +1,13 @@
 # CSLS-Opt
 
-> **Status: core MILP + data pipeline implemented (v0.4.0).** Pattern
-> enumeration, the solver-agnostic integrated cutting-stock / lot-sizing model
-> and a HiGHS backend are validated on tiny instances against an independent
-> brute-force oracle. A JSON instance contract, seed-controlled generator and a
-> reference CSV adapter are in place. The benchmark suite and diagnostics are
-> under active development. See the roadmap below.
+> **Status: core MILP, data pipeline and benchmark suite implemented (v0.4.0).**
+> Pattern enumeration, the solver-agnostic integrated cutting-stock / lot-sizing
+> model and a HiGHS backend are validated on tiny instances against an
+> independent brute-force oracle. A JSON instance contract, seed-controlled
+> generator, a reference CSV adapter and a three-strategy benchmark suite
+> (sequential / no-reuse / full, with a time-gap stress curve in
+> `data/baseline.csv`) are in place. Diagnostics are under active development.
+> See the roadmap below.
 
 ## 1. What is this?
 
@@ -56,6 +58,13 @@ Run the tests, including the brute-force oracle agreement:
 pytest -q
 ```
 
+Reproduce the benchmark suite (regenerates `data/instances/` and
+`data/baseline.csv`, fixed seeds):
+
+```bash
+python examples/run_baselines.py
+```
+
 ## 5. Input format
 
 In-memory instances are validated Pydantic objects (`cslsopt.instance`). The
@@ -73,8 +82,11 @@ new application needs only a new adapter, not a new model.
 ## 6. Output
 
 A `SolveResult` carries status, objective value, optimality gap, solve time and
-the full variable map for decoding. A benchmark table (`data/baseline.csv`) and
-diagnostic report (gap, infeasibility cause, shadow prices) are planned.
+the full variable map for decoding. The benchmark runner produces
+`data/baseline.csv` across three nested strategies (sequential, integrated
+without remnant reuse, full integrated model) and a time/gap stress curve;
+every status and gap is reported honestly, including time limits with no
+incumbent. Further diagnostics (infeasibility cause, shadow prices) are planned.
 
 ## 7. How to cite
 
@@ -90,9 +102,10 @@ Maintainer: Evan Owens.
 
 ```
 schema/     declarative instance contract (JSON Schema) + minimal example
-src/cslsopt/  instance / model / brute / solve / io_json / generator
+src/cslsopt/  instance / model / brute / solve / io_json / generator / baselines
 adapters/   domain CSV -> standard instance (replaceable reference plugins)
 tests/      pytest, including brute-force oracle on tiny instances
+examples/   reproducible benchmark runner
 data/       benchmark instances and baseline results
 paper/      companion SoftwareX manuscript
 ```
@@ -104,7 +117,7 @@ paper/      companion SoftwareX manuscript
 - [x] Independent brute-force oracle and conservation / determinism tests
 - [x] JSON instance contract, validated reader/writer and seed-controlled generator
 - [x] Reference domain CSV adapter (shipyard steel-plate example)
+- [x] Tiny / standard / stress benchmark suite with baseline table
 - [ ] Additional backends (CBC / Gurobi) behind the same interface
-- [ ] Tiny / standard / stress benchmark suite with baseline table
 - [ ] Diagnostics: gap, IIS, shadow prices
 - [ ] Clean-environment reproducibility and tagged release with Zenodo DOI

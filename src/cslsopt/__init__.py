@@ -33,6 +33,16 @@ from .io_json import (
     dumps_instance,
 )
 from .generator import GeneratorError, generate_instance
+from .baselines import (
+    BaselineResult,
+    SEQUENTIAL,
+    NO_REUSE,
+    FULL,
+    STRATEGIES,
+    run_strategy,
+    run_all_strategies,
+    material_utilisation,
+)
 
 __all__ = [
     "Instance",
@@ -56,4 +66,12 @@ __all__ = [
     "dumps_instance",
     "GeneratorError",
     "generate_instance",
+    "BaselineResult",
+    "SEQUENTIAL",
+    "NO_REUSE",
+    "FULL",
+    "STRATEGIES",
+    "run_strategy",
+    "run_all_strategies",
+    "material_utilisation",
 ]
