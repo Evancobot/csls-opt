@@ -144,6 +144,10 @@ The software, benchmark instances, measured results, and scripts used to generat
 
 **Evan Owens**: Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing – original draft, Writing – review & editing, Visualization, Project administration.
 
+## Declaration of generative AI use in the writing process
+
+During the preparation of this work the author did not use any generative artificial intelligence or AI-assisted technologies for writing, analysis, or code generation.
+
 ## Code metadata
 
 | Code metadata label | Description |
@@ -188,7 +192,7 @@ The software, benchmark instances, measured results, and scripts used to generat
 
 ## Editorial notes (not part of the manuscript)
 
-- **Word budget check:** Measured body prose (Abstract through Conclusions, excluding headings, tables, the code sample, figures and their captions, References and these notes) totals 2,175 words, inside the ≤3000 limit; per-section measured counts are 175 / 437 / 536 / 451 / 290 / 186 / 100. Tables and the reference list are excluded as in SoftwareX guidance; bracketed citation numbers are not prose words.
+- **Word budget check:** Measured body prose (Abstract through Conclusions, excluding headings, tables, the code sample, figures and their captions, References and these notes) totals 2,175 words, inside the current SoftwareX limit of 4,000 words (the guide was raised from 3,000); per-section measured counts are 175 / 437 / 536 / 451 / 290 / 186 / 100. Tables and the reference list are excluded as in SoftwareX guidance; bracketed citation numbers are not prose words. The declaration sections and the Code metadata table are likewise excluded from this count.
 - **Figures (produced, ≥300 dpi):** Fig. 1 three-layer architecture; Fig. 2 three-strategy material-utilisation comparison; Fig. 3 stress time/gap convergence. Each is emitted by `examples/make_figures.py` as both a vector PDF and a 300-dpi PNG under `paper/figures/`; Figs 2–3 plot only values parsed from `data/baseline.csv` (Fig. 3 backlog labels restate Table 2), and Fig. 1 is a structural diagram with no measured data. The `figures` optional dependency (`matplotlib>=3.8`) is declared in `pyproject.toml`. Tables 1–2 remain populated from `data/baseline.csv`.
 - **References (23 entries) are verified and now included.** Every entry was checked item-by-item against the Crossref REST API (and the underlying publisher record) on 2026-12-04; all 23 resolve and each carries a DOI URL. They fall into four groups: [1–7] classical cutting-stock origins and typologies; [8–14] classical and capacitated lot-sizing; [15–20] integrated cutting-stock + lot-sizing models; [21–23] the HiGHS solver, a comparison MIP engine, and the NumPy stack. (SciPy is not a direct dependency of the package, so its standalone citation was removed.) Two author-name corrections were applied from the Crossref records (Martello, not Salvago, in [7]; full family name Fatemi Ghomi in [13]). A widely circulated but non-existent 2024 "HiGHS optimization suite" paper was rejected after Crossref/arXiv/publisher checks; HiGHS is cited solely through Huangfu and Hall (2018) [21]. Pydantic has no peer-reviewed paper or DOI, so it is mentioned in prose only and is not a numbered reference.
 - **Terminology compliance:** the domain-specific application word appears exactly once, in Section 2.1, as required; no internal business names occur anywhere.
